@@ -58,6 +58,17 @@ While it is not mandatory to set the different `styleIds`, it is though highly r
   }
 ```
 
+## Login token
+
+If the Masterportal login (`login` in `config.js`) is configured, the addon passes its access token to the form when the form asks for it (`embedit/requestToken`, answered with `embedit/token`). After that request it also sends every new token (refresh, logout). The token is only sent to the origin of the configured `url`.
+
+This way the form knows the logged-in user even if Keycloak runs on a different site than the portal. In that case the browser treats Keycloak's session cookies in the iframe as third-party cookies and blocks them.
+
+Requirements:
+
+- The Masterportal login uses the same realm and the same public Keycloak URL as the form-backend (`KC_PUBLIC_URL`), otherwise the token issuer does not match.
+- The token of the Masterportal client contains the roles of the form-backend client (`KC_CLIENT_APP_ID`), e.g. via "Full scope allowed" or a scope mapping.
+
 ## Language/Translation
 
 1. The language files can be found under ./addons/{addon-name}/locales/{language}/additional.json.

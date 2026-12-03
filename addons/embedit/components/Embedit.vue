@@ -26,7 +26,8 @@ import {
     sendSelectingStopped,
     sendLocatingStopped,
     sendLocationModifyStopped,
-    sendEditRecord
+    sendEditRecord,
+    sendToken
 } from '../util/postMessage';
 import { getDefaultHoverStyleFunction, getStyleFunction } from '../util/style';
 
@@ -37,12 +38,23 @@ export default {
             currentId: {
                 itemId: null,
                 columnId: null
-            }
+            },
+            // the token is only sent to forms that asked for it
+            tokenRequested: false
         };
     },
     computed: {
         ...mapGetters('Modules/Embedit', Object.keys(getters)),
-        ...mapGetters('Maps', [ 'projectionCode', 'getLayerById' ])
+        ...mapGetters('Maps', [ 'projectionCode', 'getLayerById' ]),
+        ...mapGetters('Modules/Login', [ 'accessToken' ])
+    },
+    watch: {
+        // the login module refreshes the token, the form needs the current one
+        accessToken (token) {
+            if (this.tokenRequested) {
+                sendToken(token, this.url, window.location.href);
+            }
+        }
     },
     created () {
         if (!this.url) {
@@ -515,9 +527,13 @@ export default {
             }
         },
         eventListener (evt) {
-            const message = receiveMessage(this.url, evt, window.location.href),
-                evtType = message.data.type,
-                evtPayload = message.data.payload;
+            const message = receiveMessage(this.url, evt, window.location.href);
+
+            if (!message) {
+                return;
+            }
+            const evtType = message.data?.type,
+                evtPayload = message.data?.payload;
 
             switch (evtType) {
                 case RECEIVE_EVENTS.startDrawing:
@@ -576,6 +592,10 @@ export default {
                     break;
                 case RECEIVE_EVENTS.refreshLayer:
                     this.refreshLayer(evtPayload);
+                    break;
+                case RECEIVE_EVENTS.requestToken:
+                    this.tokenRequested = true;
+                    sendToken(this.accessToken, this.url, window.location.href);
                     break;
                 default:
                     break;
