@@ -1,7 +1,7 @@
 import js from '@eslint/js';
 import stylisticEslint from '@stylistic/eslint-plugin';
 import pluginChaiFriendly from 'eslint-plugin-chai-friendly';
-import importPlugin from 'eslint-plugin-import';
+import { importX } from 'eslint-plugin-import-x';
 import pluginVue from 'eslint-plugin-vue'
 import pluginVueA11y from 'eslint-plugin-vuejs-accessibility';
 import globals from 'globals'
@@ -10,7 +10,7 @@ export default [
     js.configs.recommended,
     ...pluginVue.configs['flat/recommended'],
     pluginChaiFriendly.configs.recommendedFlat,
-    importPlugin.flatConfigs.recommended,
+    importX.flatConfigs.recommended,
     ...pluginVueA11y.configs['flat/recommended'],
     {
         files: ['addons/**/*.{js,vue}'],
@@ -28,9 +28,9 @@ export default [
             '@stylistic/js/object-curly-spacing': ['warn', 'always'],
             '@stylistic/js/array-bracket-spacing': ['warn', 'always'],
             'quotes': ['warn', 'single', { avoidEscape: true }],
-            'import/no-unresolved': 'off',
-            'import/named': 'warn',
-            'import/order': ['warn', {
+            'import-x/no-unresolved': 'off',
+            'import-x/named': 'warn',
+            'import-x/order': ['warn', {
                 groups: [
                     'builtin',
                     'external',
