@@ -174,3 +174,17 @@ export function sendEditRecord (payload, url, fallbackUrl) {
         payload
     }, url, fallbackUrl);
 }
+
+/**
+ * Send the access token of the Masterportal login.
+ * @param {String|undefined} token The access token, undefined if logged out.
+ * @param {String} url The url of the form iframe.
+ * @param {String} fallbackUrl The url to use if the originUrl is invalid (e.g. relative url).
+ * @return {void}
+ */
+export function sendToken (token, url, fallbackUrl) {
+    sendMessage({
+        type: SEND_EVENTS.token,
+        payload: { token }
+    }, url, fallbackUrl);
+}

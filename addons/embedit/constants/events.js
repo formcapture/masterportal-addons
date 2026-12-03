@@ -65,7 +65,12 @@ export const RECEIVE_EVENTS = {
         /**
          * Refreshes layer source of a given layer id.
          */
-        refreshLayer: 'embedit/refreshLayer'
+        refreshLayer: 'embedit/refreshLayer',
+        /**
+         * Requests the access token of the Masterportal login.
+         * Answered with SEND_EVENTS.token.
+         */
+        requestToken: 'embedit/requestToken'
     },
 
     // Events that will be sent by the embedit addon
@@ -96,5 +101,10 @@ export const RECEIVE_EVENTS = {
          * Triggered when the modify location has stopped.
          */
         locationModifyStopped: 'embedit/locationModifyStopped',
-        editRecord: 'embedit/editRecord'
+        editRecord: 'embedit/editRecord',
+        /**
+         * Sends the access token of the Masterportal login (undefined if logged out).
+         * Triggered on requestToken and whenever the token changes.
+         */
+        token: 'embedit/token'
     };
