@@ -38,7 +38,9 @@ export default {
             currentId: {
                 itemId: null,
                 columnId: null
-            }
+            },
+            // the token is only sent to forms that asked for it
+            tokenRequested: false
         };
     },
     computed: {
@@ -49,7 +51,9 @@ export default {
     watch: {
         // the login module refreshes the token, the form needs the current one
         accessToken (token) {
-            sendToken(token, this.url, window.location.href);
+            if (this.tokenRequested) {
+                sendToken(token, this.url, window.location.href);
+            }
         }
     },
     created () {
@@ -590,6 +594,7 @@ export default {
                     this.refreshLayer(evtPayload);
                     break;
                 case RECEIVE_EVENTS.requestToken:
+                    this.tokenRequested = true;
                     sendToken(this.accessToken, this.url, window.location.href);
                     break;
                 default:

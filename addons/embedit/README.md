@@ -60,7 +60,7 @@ While it is not mandatory to set the different `styleIds`, it is though highly r
 
 ## Login token
 
-If the Masterportal login (`login` in `config.js`) is configured, the addon passes its access token to the form when the form asks for it (`embedit/requestToken`, answered with `embedit/token`) and again whenever the token changes. The token is only sent to the origin of the configured `url`.
+If the Masterportal login (`login` in `config.js`) is configured, the addon passes its access token to the form when the form asks for it (`embedit/requestToken`, answered with `embedit/token`). After that request it also sends every new token (refresh, logout). The token is only sent to the origin of the configured `url`.
 
 This way the form knows the logged-in user even if Keycloak runs on a different site than the portal. In that case the browser treats Keycloak's session cookies in the iframe as third-party cookies and blocks them.
 
